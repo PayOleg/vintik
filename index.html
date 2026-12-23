@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Винтик — ремонт телефонов (демо)</title>
+<meta name="description" content="Демо-сайт сервиса по ремонту телефонов: рентген-линза, калькулятор цены, проверка статуса и админка.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a2622">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23ff8d54'/><path d='M16 7v18M7 16h18' stroke='%230a2622' stroke-width='5' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<p class="demo">Демо-сайт: сервис, цены и заказы выдуманы, заявки никуда не отправляются.</p>
+
+<div class="dark">
+  <header class="top wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M16 8v16M8 16h16"/></svg>Винтик</a>
+    <nav aria-label="Разделы">
+      <a href="#calc">Цены</a>
+      <a href="#status">Статус</a>
+      <a class="pill" href="admin.html">Админка</a>
+    </nav>
+  </header>
+
+  <main class="hero wrap">
+    <div class="hero-text">
+      <h1>Видим поломку насквозь</h1>
+      <p class="lead">Наведите линзу на телефон, найдите, что сломалось, и сразу узнайте цену ремонта.</p>
+      <div class="parts" id="parts" role="group" aria-label="Что сломалось"></div>
+      <div class="found">
+        <div><span id="found-name">Батарея</span><strong id="found-price"></strong><small id="found-time"></small></div>
+        <a class="btn" id="found-go" href="#calc">Рассчитать</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <svg id="phone" viewBox="0 0 360 660" role="img" aria-label="Телефон с треснувшим экраном. Линза показывает, что внутри: батарею, плату, камеру и разъём зарядки">
+        <defs>
+          <linearGradient id="g-frame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4ddcd"/><stop offset=".45" stop-color="#a98672"/><stop offset="1" stop-color="#5d4439"/></linearGradient>
+          <linearGradient id="g-wall" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#2c5f5a"/><stop offset=".5" stop-color="#c77b5c"/><stop offset="1" stop-color="#ffc48f"/></linearGradient>
+          <linearGradient id="g-bat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#33433f"/><stop offset="1" stop-color="#17211f"/></linearGradient>
+          <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8f0ec"/><stop offset="1" stop-color="#8ba39b"/></linearGradient>
+          <radialGradient id="g-glass"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#c9fff0" stop-opacity=".38"/></radialGradient>
+          <pattern id="traces" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 8h14l8 8v24M30 0v12l10 10M6 40V26l6-6" fill="none" stroke="#4fae8b" stroke-width="1.6"/><g fill="#ffb27f"><circle cx="14" cy="8" r="2.2"/><circle cx="30" cy="12" r="2.2"/><circle cx="12" cy="20" r="2.2"/></g></pattern>
+          <clipPath id="body-clip"><rect x="42" y="22" width="276" height="616" rx="44"/></clipPath>
+          <clipPath id="lens-clip"><circle id="lens-hole" cx="118" cy="400" r="80"/></clipPath>
+        </defs>
+
+        <rect x="316" y="180" width="8" height="74" rx="4" fill="#8a6b5b"/>
+        <rect x="36" y="160" width="8" height="44" rx="4" fill="#cbab98"/><rect x="36" y="216" width="8" height="44" rx="4" fill="#cbab98"/>
+        <rect x="38" y="10" width="284" height="640" rx="54" fill="url(#g-frame)"/>
+        <rect x="42" y="14" width="276" height="632" rx="50" fill="#0c1513"/>
+
+        <!-- снаружи: экран с трещиной -->
+        <g>
+          <rect x="52" y="24" width="256" height="612" rx="41" fill="url(#g-wall)"/>
+          <path d="M52 470c60-54 104-30 150-66s74-38 106-34v225a41 41 0 0 1-41 41H93a41 41 0 0 1-41-41z" fill="#8c4a3c" opacity=".55"/>
+          <path d="M52 548c70-44 130-6 256-70v117a41 41 0 0 1-41 41H93a41 41 0 0 1-41-41z" fill="#1c3f3b" opacity=".85"/>
+          <rect x="142" y="38" width="76" height="22" rx="11" fill="#0c1513"/>
+          <text x="180" y="126" text-anchor="middle" class="clock">9:41</text>
+          <text x="180" y="152" text-anchor="middle" class="date">среда, 23 декабря</text>
+          <rect x="130" y="620" width="100" height="5" rx="2.5" fill="#fff" opacity=".8"/>
+          <g fill="none" stroke="#fff" stroke-linejoin="round">
+            <path d="M248 208l-38-30-22-44M248 208l60-34M248 208l22-66 18-40 4-52M248 208l-70 14-46 32-80 6M248 208l-24 62 8 58-22 60M248 208l40 56 20 50M248 208l60 14" stroke-width="1.8" opacity=".9"/>
+            <path d="M224 189l10-20 26 2 22 18 2 24-17 21-28 8-26-22zM202 171l24-38 50-6M178 222l26 44 28 14 40-8 36-36" stroke-width="1.1" opacity=".65"/>
+          </g>
+          <path d="M248 208l-14-39 26 2zM248 208l34-19 2 24zM248 208l-9 34-26-22z" fill="#fff" opacity=".22"/>
+        </g>
+
+        <!-- внутри: видно только в линзе -->
+        <g clip-path="url(#lens-clip)"><g clip-path="url(#body-clip)">
+          <rect x="42" y="14" width="276" height="632" fill="#06382f"/>
+          <rect x="42" y="14" width="276" height="632" fill="url(#traces)" opacity=".35"/>
+          <!-- камера -->
+          <rect x="62" y="46" width="112" height="118" rx="26" fill="#0d211d" stroke="#79c9ac" stroke-width="2"/>
+          <g id="cams"><circle cx="94" cy="80" r="24" fill="url(#g-metal)"/><circle cx="94" cy="80" r="17" fill="#0b1b2a"/><circle cx="94" cy="80" r="9" fill="#2f6f92"/><circle cx="89" cy="75" r="4" fill="#d4f3ff"/>
+          <circle cx="141" cy="128" r="24" fill="url(#g-metal)"/><circle cx="141" cy="128" r="17" fill="#0b1b2a"/><circle cx="141" cy="128" r="9" fill="#2f6f92"/><circle cx="136" cy="123" r="4" fill="#d4f3ff"/><circle cx="146" cy="72" r="8" fill="#ffe9b8"/></g>
+          <!-- шлейф экрана -->
+          <path d="M196 180h112v56H196z" fill="#d8834f"/><path d="M196 190h112M196 200h112M196 210h112M196 220h112M196 228h112" stroke="#ffd0a8" stroke-width="2"/>
+          <rect x="204" y="188" width="44" height="40" rx="5" fill="url(#g-metal)"/><path d="M212 196v24M220 196v24M228 196v24M236 196v24" stroke="#5e756d" stroke-width="3"/>
+          <!-- плата -->
+          <rect x="196" y="250" width="112" height="270" rx="12" fill="#0d6a51" stroke="#79e0b8" stroke-width="2"/><rect x="196" y="250" width="112" height="270" rx="12" fill="url(#traces)"/>
+          <rect x="214" y="306" width="76" height="76" rx="7" fill="#15231f" stroke="#ffb27f" stroke-width="3"/><text x="252" y="350" text-anchor="middle" class="chip">CPU</text>
+          <rect x="210" y="268" width="34" height="24" rx="3" fill="#15231f"/><rect x="256" y="264" width="40" height="30" rx="3" fill="url(#g-metal)"/>
+          <rect x="212" y="400" width="50" height="42" rx="4" fill="#15231f"/><rect x="272" y="398" width="22" height="50" rx="3" fill="url(#g-metal)"/><rect x="214" y="460" width="78" height="38" rx="4" fill="url(#g-metal)"/>
+          <!-- батарея -->
+          <rect x="60" y="184" width="122" height="346" rx="14" fill="url(#g-bat)" stroke="#93b5aa" stroke-width="2"/><rect x="60" y="184" width="122" height="30" rx="14" fill="#ff8d54"/>
+          <path d="M128 316l-34 54h24l-8 44 38-58h-25z" fill="#ffb27f"/><text x="121" y="468" text-anchor="middle" class="bat">3 877 мА·ч</text><path d="M80 494h82M80 506h54" stroke="#6d8a81" stroke-width="3"/>
+          <!-- низ: динамик и разъём -->
+          <rect x="60" y="548" width="78" height="74" rx="12" fill="#15231f" stroke="#79c9ac" stroke-width="2"/><g fill="#79c9ac"><circle cx="80" cy="572" r="4"/><circle cx="99" cy="572" r="4"/><circle cx="118" cy="572" r="4"/><circle cx="80" cy="592" r="4"/><circle cx="99" cy="592" r="4"/><circle cx="118" cy="592" r="4"/></g>
+          <rect x="150" y="546" width="150" height="34" rx="8" fill="#d8834f"/><path d="M160 556h130M160 566h130" stroke="#ffd0a8" stroke-width="2"/>
+          <rect x="150" y="588" width="62" height="42" rx="12" fill="url(#g-metal)"/><rect x="160" y="600" width="42" height="18" rx="9" fill="#15231f"/><path d="M168 609h26" stroke="#ffb27f" stroke-width="4" stroke-dasharray="3 3"/>
+          <rect x="226" y="592" width="66" height="26" rx="8" fill="#15231f"/>
+        </g></g>
+
+        <g id="lens" transform="translate(118 400)">
+          <circle r="80" fill="url(#g-glass)"/>
+          <circle r="80" fill="none" stroke="#fff" stroke-width="5"/><circle r="85" fill="none" stroke="#ff8d54" stroke-width="5"/>
+          <path d="M-58-32A66 66 0 0 1-24-61" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+        </g>
+      </svg>
+    </div>
+  </main>
+</div>
+
+<section id="calc" class="wrap calc" aria-labelledby="calc-title">
+  <h2 id="calc-title">Сколько стоит ремонт</h2>
+  <p class="sub">В цену уже входят и деталь, и работа мастера.</p>
+  <div class="calc-grid">
+    <div>
+      <fieldset><legend>Какой у вас телефон</legend><div class="models" id="models"></div></fieldset>
+      <fieldset><legend>Что случилось</legend><div class="repairs" id="repairs"></div></fieldset>
+    </div>
+    <aside class="bill">
+      <div id="bill-form">
+        <p id="bill-what"></p>
+        <p class="sum" id="bill-sum" aria-live="polite"></p>
+        <p id="bill-time"></p>
+        <form id="order" novalidate>
+          <label for="name">Как вас зовут</label>
+          <input id="name" name="name" autocomplete="off" maxlength="40" placeholder="Анна">
+          <label for="tel">Телефон для связи</label>
+          <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="+7 900 555-01-01">
+          <p class="err" id="order-err" role="alert"></p>
+          <button class="btn">Оставить заявку</button>
+          <small>Это демо, можно вписать любые данные: они останутся в вашем браузере.</small>
+        </form>
+      </div>
+      <div id="bill-done" tabindex="-1" hidden>
+        <p>Заявка принята. Номер заказа:</p>
+        <p class="sum" id="done-id"></p>
+        <p>Теперь побудьте мастером: смените статус в админке и проверьте его здесь.</p>
+        <a class="btn" id="done-admin" href="admin.html">Открыть админку</a>
+        <button class="btn line" id="done-status">Проверить статус</button>
+        <button class="link" id="done-again">Рассчитать другой ремонт</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="status" class="status" aria-labelledby="status-title">
+  <div class="wrap status-grid">
+    <div>
+      <h2 id="status-title">Что с моим телефоном</h2>
+      <p class="sub">Введите номер заказа. Для примера есть <button class="link" data-try="1024">1024</button>, <button class="link" data-try="1025">1025</button> и <button class="link" data-try="1026">1026</button>.</p>
+      <form id="find" novalidate>
+        <label for="num">Номер заказа</label>
+        <div class="find-row"><input id="num" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="1024"><button class="btn">Проверить</button></div>
+      </form>
+    </div>
+    <div id="result" class="result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="wrap steps" aria-labelledby="steps-title">
+  <h2 id="steps-title">Как проходит ремонт</h2>
+  <ol>
+    <li><h3>Считаете цену</h3><p>Выбираете модель и поломку, оставляете заявку и получаете номер заказа.</p></li>
+    <li><h3>Приносите телефон</h3><p>Мастер проверяет его и подтверждает цену до начала работы.</p></li>
+    <li><h3>Следите за статусом</h3><p>По номеру заказа видно, на каком этапе ремонт и когда можно забирать.</p></li>
+  </ol>
+</section>
+
+<footer class="dark">
+  <div class="wrap foot">
+    <div><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M16 8v16M8 16h16"/></svg>Винтик</a><p>Ежедневно с 10:00 до 20:00<br>ул. Примерная, 12</p></div>
+    <p>Сервиса «Винтик» не существует: это демо-работа для портфолио. Названия моделей принадлежат их владельцам.</p>
+    <p><a href="https://t.me/olegpay">Заказать похожий сайт</a></p>
+  </div>
+</footer>
+
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

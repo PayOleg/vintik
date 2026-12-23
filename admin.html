@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Винтик — админка (демо)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a2622">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23ff8d54'/><path d='M16 7v18M7 16h18' stroke='%230a2622' stroke-width='5' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+<p class="demo">Демо-админка: открыта всем, изменения видны только в вашем браузере.</p>
+<div class="dark">
+  <header class="top wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M16 8v16M8 16h16"/></svg>Винтик</a>
+    <nav aria-label="Разделы"><a href="#prices">Цены</a><a class="pill" href="index.html">На сайт</a></nav>
+  </header>
+</div>
+
+<main class="wrap">
+  <section aria-labelledby="orders-title">
+    <h1 id="orders-title">Заказы</h1>
+    <div class="models" id="filters" role="group" aria-label="Показать заказы"></div>
+    <div id="orders"></div>
+  </section>
+
+  <section id="prices" aria-labelledby="prices-title">
+    <h2 id="prices-title">Цены на ремонт</h2>
+    <p class="sub">Новая цена сразу появится в калькуляторе. В уже принятых заказах цена не изменится.</p>
+    <label for="price-model">Модель</label>
+    <select id="price-model"></select>
+    <div id="price-list"></div>
+  </section>
+
+  <section class="reset">
+    <button class="btn line" id="reset">Вернуть демо к началу</button>
+    <p>Удалит ваши заявки и вернёт исходные цены и заказы.</p>
+  </section>
+</main>
+<p id="toast" class="toast" role="status"></p>
+
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
